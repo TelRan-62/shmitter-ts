@@ -17,16 +17,20 @@ function App() {
     });
 
     const changeAvatar = (url: string | null) => {
-        setUser({...user, avatar: url || user.avatar});
+        setUser(prevState => ({...prevState, avatar: url || prevState.avatar}))
     }
 
     const changeName = (name: string | null) => {
-        setUser({...user, name: name || user.name});
+        setUser(prevState => ({...prevState, name: name || prevState.name}));
     }
 
     const changeStats = (statsType: StatsType, sum: number) => {
         const res = stats[statsType] + sum;
-        setStats({...stats, [statsType]: res < 0 ? 0 : res});
+        setStats(prevState => ({...prevState, [statsType]: res < 0 ? 0 : res}));
+        if(Math.random() > 0.5) {
+            setStats(prevState => ({...prevState, [statsType]: prevState[statsType] + 1}));
+            console.log('Win');
+        }
     }
 
     return (
